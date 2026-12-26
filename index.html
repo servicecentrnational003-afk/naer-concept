@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nær, an optician on the harbour in Copenhagen</title>
+<meta name="description" content="The page opens out of focus. Turn the lens ring until Copenhagen is sharp.">
+<meta property="og:title" content="Nær, an optician on the harbour in Copenhagen">
+<meta property="og:description" content="The page opens out of focus. Turn the lens ring until Copenhagen is sharp. A concept site.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/naer-concept/promo/cover.jpg">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/naer-concept/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4d8fe0">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-state="loading">
+<main>
+  <section class="look" aria-label="Look through the lens">
+    <picture class="still">
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/tall.webp">
+      <img src="img/harbour.webp" alt="A bright July morning at a harbour bath in Copenhagen: a timber jetty, a red and white lifeguard tower, old townhouses and a green church spire across the water.">
+    </picture>
+    <canvas id="view" aria-hidden="true"></canvas>
+
+    <div id="ring" class="ring" role="slider" tabindex="0" aria-label="Lens power"
+         aria-valuemin="0" aria-valuemax="3.75" aria-valuenow="0" aria-valuetext="No lens power"></div>
+
+    <div class="slip" id="slip">
+      <div class="panel" data-for="blur">
+        <p class="power" aria-hidden="true"><span id="power">0.00</span></p>
+        <h1>Copenhagen, without your glasses</h1>
+        <p>Turn the red ring until you can read the sky.</p>
+        <button type="button" class="quiet" id="skip">Focus it for me</button>
+      </div>
+      <div class="panel" data-for="clear" inert>
+        <h2 tabindex="-1" id="found">There it is.</h2>
+        <p><span class="need">You needed −2.25. </span>Nær is an optician on the harbour in Copenhagen. The name means near. Far is what we do for a living.</p>
+        <p class="next"><strong>Now try polarised.</strong> Move the green lens over the water, then turn it.</p>
+        <div class="acts">
+          <button type="button" class="solid" id="turn">Turn the lens</button>
+          <button type="button" class="solid light" id="toframes">See the frames</button>
+          <button type="button" class="quiet" id="again">Blur it again</button>
+        </div>
+      </div>
+      <div class="panel" data-for="frames" inert>
+        <h2 tabindex="-1" id="frameshead">Built to come apart.</h2>
+        <p class="lead">Every screw can be undone, so a broken hinge is a repair and not a new pair.</p>
+        <fieldset><legend>Colour<span id="colourname">: Towel red</span></legend><div class="dots" id="colours">
+          <label><input type="radio" name="colour" value="towel" checked aria-label="Towel red"><span style="--c:#d62a30"></span></label>
+          <label><input type="radio" name="colour" value="mug" aria-label="Mug yellow"><span style="--c:#ffae00"></span></label>
+          <label><input type="radio" name="colour" value="copper" aria-label="Copper roof green"><span style="--c:#0f8f6b"></span></label>
+          <label><input type="radio" name="colour" value="ink" aria-label="Harbour ink"><span style="--c:#0b2447"></span></label>
+          <label><input type="radio" name="colour" value="tortoise" aria-label="Tortoise"><span style="--c:radial-gradient(circle at 30% 35%, #d98a35 0 22%, #4a1c08 46%, #c97a2c 62%, #2c0f05 84%)"></span></label>
+          <label><input type="radio" name="colour" value="crystal" aria-label="Clear crystal"><span style="--c:linear-gradient(135deg, #fff, #cfe3f5)"></span></label></div></fieldset>
+        <fieldset><legend>Lenses</legend><div class="words" id="lenses">
+          <label><input type="radio" name="lens" value="clear" checked><span>Clear</span></label>
+          <label><input type="radio" name="lens" value="sun"><span>Polarised sun</span></label></div></fieldset>
+        <p class="price"><strong id="price">2,100 kr</strong> <span>with your −2.25 lenses</span></p>
+        <div class="acts">
+          <button type="button" class="solid" id="wear">Put them on</button>
+          <button type="button" class="solid light" id="apart" aria-pressed="false">Take apart</button>
+          <button type="button" class="quiet" id="back">Back to the water</button>
+          <button type="button" class="quiet" id="tobook">Book an eye test</button>
+        </div>
+      </div>
+      <div class="panel" data-for="worn" inert>
+        <button type="button" class="solid" id="totest">Check the lens: 1 or 2?</button>
+        <button type="button" class="quiet" id="off">Take them off</button>
+      </div>
+      <div class="panel" data-for="test" inert>
+        <h2 tabindex="-1" id="testhead">1 or 2?</h2>
+        <p id="how">The lens keeps flipping over. Pick the side that looks sharper.</p>
+        <div class="pick" id="pick"><button type="button" data-k="1" aria-label="1 is sharper">1</button><button type="button" data-k="2" aria-label="2 is sharper">2</button></div>
+        <p class="count" id="round">Look 1 of 4</p>
+        <div class="acts"><button type="button" class="quiet" id="same">They look the same</button><button type="button" class="quiet" id="flip">Flip the lens</button></div>
+      </div>
+      <div class="panel" data-for="result" inert>
+        <h2 tabindex="-1" id="script">−2.25</h2>
+        <p><span id="score"></span> <span id="meaning"></span></p>
+        <p class="next">That was a made-up eye. For yours, sit in the real chair.</p>
+        <div class="acts"><button type="button" class="solid" id="tobook2">Book an eye test</button><button type="button" class="quiet" id="retest">Try it again</button></div>
+      </div>
+      <div class="panel" data-for="book" inert>
+        <h2 tabindex="-1" id="bookhead">Come by the water.</h2>
+        <p class="lead">Forty minutes, 450 kr. The test is free if you order a frame.</p>
+        <fieldset><legend>Day</legend><div class="days" id="days"></div></fieldset>
+        <fieldset><legend>Time</legend><div class="words hours" id="hours"></div></fieldset>
+        <div class="acts"><button type="button" class="solid" id="dobook">Book</button><button type="button" class="quiet" id="bookback">See the frames</button></div>
+      </div>
+      <div class="panel" data-for="booked" inert>
+        <h2 tabindex="-1" id="bookedhead">See you there.</h2>
+        <p><strong id="when"></strong> This is a concept site, so no chair is held: nothing was sent or saved.</p>
+        <div class="acts"><button type="button" class="solid" id="rebook">Change the time</button><button type="button" class="quiet" id="restart">Blur it all again</button></div>
+      </div>
+    </div>
+
+    <ul class="tags" id="tags" aria-label="Parts of the frame" hidden>
+      <li data-part="lensL">Lens, −2.25</li><li data-part="front">Acetate front</li><li data-part="screwR">Screw, 1.4 mm</li>
+      <li data-part="hingeL">Hinge, five barrels</li><li data-part="coreR">Steel core</li><li data-part="templeL">Temple</li>
+    </ul>
+
+    <div class="audio">
+      <label class="vol"><span>Music</span><input type="range" id="volume" min="0" max="100" step="1" value="75" aria-label="Music volume"></label>
+      <button type="button" class="sound" id="sound" aria-pressed="true">Sound on</button>
+    </div>
+    <p class="say" id="say" role="status"></p>
+    <p class="made">Concept site. Nær is not a real shop, and this is not an eye test.</p>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

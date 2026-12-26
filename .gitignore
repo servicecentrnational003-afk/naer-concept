@@ -1,0 +1,5 @@
+src/
+tools/
+promo/*
+!promo/cover.jpg
+audio/harbour-morning.mp3
